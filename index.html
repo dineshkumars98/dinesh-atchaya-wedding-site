@@ -5,9 +5,9 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Dineshkumar &amp; Atchaya Wedding</title>
 <meta name="claude:search" content="An animated traditional South Indian wedding invitation website on ivory parchment with maroon script names inside a golden scalloped arch with a Ganesha motif, swinging golden bells with pearl strings, bougainvillea, a palace and domed pavilion beside a golden lake, a carved stone railing and roses. Guests open the invitation card, read the couple's names, invitation and portraits, browse a photo gallery, see the date on a calendar with a live countdown, get map directions, add it to their calendar and share it on WhatsApp. Like a palace-style e-invite or digital wedding card.">
-<meta name="description" content="With the blessings of our families, S. Dineshkumar and M. Atchaya invite you to their wedding on Tuesday, February 02, 2027 at V.S. Chellam Saraswathy Maaligai, Madurai.">
+<meta name="description" content="With the blessings of our families, S. Dineshkumar and M. Atchaya invite you to their wedding on Monday, February 01, 2027 at V.S. Chellam Saraswathy Maaligai, Madurai.">
 <meta property="og:title" content="S. Dineshkumar ❤ M. Atchaya · Wedding Invitation">
-<meta property="og:description" content="Tuesday, February 02, 2027 · V.S. Chellam Saraswathy Maaligai, Madurai. Your presence and blessings will make our celebration even more special.">
+<meta property="og:description" content="Monday, February 01, 2027 · V.S. Chellam Saraswathy Maaligai, Madurai. Your presence and blessings will make our celebration even more special.">
 <meta name="theme-color" content="#7a1b2c">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -53,30 +53,39 @@ h2{font:700 clamp(22px,5vw,28px)/1.2 Cinzel,serif;letter-spacing:.06em;color:var
 </svg>
 
 <style>
-#opener{position:fixed;inset:0;z-index:30;display:grid;place-items:center;padding:20px;background:linear-gradient(160deg,#5c1020,#7a1b2c 50%,#b06a52);transition:opacity 1.1s ease,visibility 1.1s}
+#opener{position:fixed;inset:0;z-index:30;display:grid;place-items:center;padding:20px;overflow:hidden;background:radial-gradient(ellipse at 50% 42%,#fcf3e2 0%,#f4e3c8 62%,#e9cfa9 100%);transition:opacity 1.1s ease,visibility 1.1s}
+#opener::before,#opener::after{content:"";position:absolute;pointer-events:none;border:1px solid rgba(184,138,62,.6)}
+#opener::before{inset:12px}#opener::after{inset:19px;border-color:rgba(184,138,62,.32)}
+.hb{position:absolute;z-index:1;width:clamp(125px,36vw,300px);height:auto;pointer-events:none;--fx:1;transform:scaleX(var(--fx));animation:hbin 1.8s cubic-bezier(.2,.7,.2,1) both,sway 8s ease-in-out 1.8s infinite}
+.hb.tl{top:0;left:0;transform-origin:0 0}
+.hb.tr{top:0;right:0;--fx:-1;transform-origin:50% 50%;animation-delay:.15s,2s}
+.hb.br{bottom:0;right:0;transform-origin:100% 100%;animation-delay:.3s,2.2s}
+.hb.lb{bottom:0;left:0;--fx:-1;transform-origin:50% 50%;animation-delay:.45s,2.4s}
+@keyframes hbin{from{opacity:0;transform:scaleX(var(--fx)) scale(.82)}}
+@keyframes sway{50%{transform:scaleX(var(--fx)) rotate(1.6deg)}}
 #opener.gone{opacity:0;visibility:hidden}
-.env{position:relative;width:min(520px,100%);padding:40px 28px 34px;text-align:center;background:var(--paper);border-radius:8px;box-shadow:0 30px 70px rgba(20,0,6,.5);overflow:hidden;animation:rise 1.4s cubic-bezier(.2,.7,.2,1) both}
+.env{position:relative;z-index:2;width:min(460px,100%);padding:24px 8px;text-align:center;animation:rise 1.4s cubic-bezier(.2,.7,.2,1) both}
 @keyframes rise{from{opacity:0;transform:translateY(30px) scale(.96)}}
 #opener.gone .env{transform:translateY(-30px) scale(1.04);transition:transform 1.1s ease}
-.env .bq{position:absolute;width:150px;height:150px;pointer-events:none}
-.env .bq.a{top:-24px;left:-30px}.env .bq.b{bottom:-28px;right:-30px;transform:rotate(180deg)}
 .medal{width:56px;height:56px;margin:0 auto 14px;border-radius:50%;background:var(--ink);display:grid;place-items:center;color:#fff;font-size:22px;animation:beat 1.8s ease-in-out infinite}
 @keyframes beat{0%,100%{transform:scale(1)}14%{transform:scale(1.12)}28%{transform:scale(1)}42%{transform:scale(1.07)}}
 .env .tag{margin:0 0 6px;font-style:italic;color:var(--soft)}
-.env .nm{font-size:clamp(40px,10vw,54px);margin:0}
+.env .nm{font-size:clamp(46px,13vw,64px);margin:0;color:#7a1b2c}
 .env .amp{display:block;font:400 30px/1 "Pinyon Script",cursive;color:var(--gold3);margin:2px 0}
 .env .dt{margin:16px 0 4px;font:600 16px/1.4 Cinzel,serif;letter-spacing:.1em;color:var(--gold3)}
 .env .ci{margin:0 0 22px;color:var(--soft)}
 </style>
 <div id="opener" role="dialog" aria-label="Wedding invitation">
+  <img class="hb tl" src="hibiscus-tl.png" alt="" width="640" height="644">
+  <img class="hb tr" src="hibiscus-tl.png" alt="" width="640" height="644">
+  <img class="hb lb" src="hibiscus-br.png" alt="" width="640" height="658">
+  <img class="hb br" src="hibiscus-br.png" alt="" width="640" height="658">
   <div class="env">
-    <svg class="bq a" aria-hidden="true"><use href="#bouq"/></svg>
-    <svg class="bq b" aria-hidden="true"><use href="#bouq"/></svg>
     <div class="medal" aria-hidden="true">❤</div>
     <p class="tag">Two Hearts. One Beautiful Journey.</p>
     <p class="nm script">Dineshkumar</p><span class="amp">&amp;</span><p class="nm script">Atchaya</p>
     <svg class="orn" aria-hidden="true"><use href="#orn"/></svg>
-    <p class="dt">February 02, 2027</p>
+    <p class="dt">February 01, 2027</p>
     <p class="ci">Cordially invite you</p>
     <button class="btn" id="openBtn" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>Open Invitation</button>
   </div>
@@ -142,10 +151,71 @@ h2{font:700 clamp(22px,5vw,28px)/1.2 Cinzel,serif;letter-spacing:.06em;color:var
     <button class="heart" id="heart" type="button" aria-label="Send hearts">❤</button>
     <p class="full">M. Atchaya</p>
     <p class="with">Together with our families, we invite you to celebrate the beginning of our forever.</p>
-    <div class="day"><span>Tuesday</span><i></i><b>02</b><i></i><span>February</span></div>
+    <div class="day"><span>Monday</span><i></i><b>01</b><i></i><span>February</span></div>
     <p class="yr">2027</p>
   </div>
   <svg class="orn" style="margin-top:26px" aria-hidden="true"><use href="#orn"/></svg>
+</section>
+
+<style>
+#ceremony{position:relative;overflow:hidden;padding:22px clamp(20px,6vw,40px) 0;text-align:center;background:none;min-height:0}
+#ceremony .wm{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 100%;opacity:.16;mix-blend-mode:multiply;filter:sepia(.9) saturate(.6) contrast(.95) brightness(1.05);-webkit-mask-image:linear-gradient(180deg,transparent 0,#000 40%);mask-image:linear-gradient(180deg,transparent 0,#000 40%);pointer-events:none;user-select:none}
+#ceremony>*:not(.wm){position:relative;z-index:1}
+#ceremony{--pad:clamp(20px,6vw,40px)}
+#ceremony .flor{display:block;position:relative;z-index:1;width:calc(100% + 2*var(--pad));max-width:none;height:auto;margin:0 calc(-1*var(--pad)) 6px;pointer-events:none}
+#ceremony .ttl{margin:26px 0 30px;font:700 clamp(18px,4.6vw,22px)/1.2 Cinzel,serif;letter-spacing:.14em;color:var(--ink)}
+.par{display:grid;grid-template-columns:minmax(0,1fr) 1px minmax(0,1fr);gap:14px;align-items:center;max-width:430px;margin:0 auto 30px}
+.par i{align-self:stretch;background:rgba(138,100,36,.5)}
+.par small{display:block;font:500 15px/1.3 "EB Garamond",serif;color:var(--ink2);margin-bottom:4px}
+.par b{display:block;font:600 clamp(13px,3.4vw,16px)/1.5 Cinzel,serif;letter-spacing:.04em;color:var(--ink)}
+.ann{text-wrap:balance;margin:0 0 18px;font:500 clamp(14px,3.6vw,17px)/1.5 "EB Garamond",serif;letter-spacing:.1em;color:var(--ink);text-transform:uppercase}
+.cn-pair .cn-name{white-space:nowrap}
+.cn-name{font:400 clamp(46px,12.5vw,62px)/1.05 "Pinyon Script",cursive;margin:10px 0 0;color:#7a1b2c}
+.cn-pair p{margin:0}
+.cn-ini{margin-top:2px!important;font:600 clamp(13px,3.4vw,15px)/1.2 Cinzel,serif;letter-spacing:.14em;color:var(--ink2);white-space:nowrap}
+.cn-heart{margin:16px 0 14px!important;font-size:30px;line-height:1;color:var(--pink);animation:beat 1.8s ease-in-out infinite}
+.ev{margin-top:34px}
+.ev h3{margin:0;font:700 clamp(14px,3.6vw,17px)/1.3 Cinzel,serif;letter-spacing:.16em;color:#6e4a12;text-transform:uppercase}
+.ev .vn{margin:8px 0 0;font-size:clamp(17px,4.2vw,20px);color:var(--ink)}
+.ev .tm{margin:6px 0 0;font:600 14px/1.3 Cinzel,serif;letter-spacing:.12em;color:var(--ink)}
+.ev .day{margin:10px 0 0}
+.ev .day b{font-size:34px;font-weight:500;font-family:"EB Garamond",serif;letter-spacing:0}
+.ev .yr{margin:6px 0 0;font-size:22px}
+.ev.eng{padding-bottom:26px;margin-top:30px;border-bottom:1px solid rgba(138,100,36,.4);max-width:420px;margin-left:auto;margin-right:auto}
+</style>
+<section id="ceremony" aria-label="Ceremony information">
+  <img class="wm" src="Meenachi_amman_temple.png" alt="" width="1672" height="941" loading="lazy">
+  <img class="flor" src="Ornate-light-corners.png" alt="" width="2108" height="360">
+  <h2 class="ttl rv">CEREMONY INFO</h2>
+  <div class="par rv">
+    <div><small>Mr. &amp; Mrs.</small><b>V. Sivakumar</b><b>S. Devaki</b></div>
+    <i></i>
+    <div><small>Mr. &amp; Mrs.</small><b>P. Madhavan</b><b>M. Agilandeeswari</b></div>
+  </div>
+  <p class="ann rv">We joyfully announce<br>the wedding of our children</p>
+  <div class="cn-pair rv">
+    <p class="cn-name script">Dineshkumar</p>
+    <p class="cn-ini">S. Dineshkumar</p>
+    <p class="cn-heart" aria-hidden="true">&#10084;</p>
+    <p class="cn-name script">Atchaya</p>
+    <p class="cn-ini">M. Atchaya</p>
+  </div>
+
+  <div class="ev eng rv">
+    <h3>Engagement</h3>
+    <p class="vn">V.S. Chellam Saraswathy Maaligai, Madurai</p>
+    <p class="tm">STARTING FROM 6:00 PM</p>
+    <div class="day"><span>Sunday</span><i></i><b>31</b><i></i><span>January</span></div>
+    <p class="yr">2027</p>
+  </div>
+  <div class="ev rv">
+    <h3>Wedding Ceremony</h3>
+    <p class="vn">V.S. Chellam Saraswathy Maaligai, Madurai</p>
+    <p class="tm">AT 5:30 AM</p>
+    <div class="day"><span>Monday</span><i></i><b>01</b><i></i><span>February</span></div>
+    <p class="yr">2027</p>
+  </div>
+  <div style="height:70px" aria-hidden="true"></div>
 </section>
 
 <style>
@@ -237,7 +307,7 @@ h2{font:700 clamp(22px,5vw,28px)/1.2 Cinzel,serif;letter-spacing:.06em;color:var
   <h2 class="rv">The Wedding Celebration</h2><svg class="orn" aria-hidden="true"><use href="#orn"/></svg>
   <div class="rv">
     <p style="margin:0 0 4px;color:var(--soft)">Bride <b style="color:var(--ink)">M. Atchaya</b> &nbsp;·&nbsp; Groom <b style="color:var(--ink)">S. Dineshkumar</b></p>
-    <div class="day"><span>Tuesday</span><i></i><b>02</b><i></i><span>February</span></div>
+    <div class="day"><span>Monday</span><i></i><b>01</b><i></i><span>February</span></div>
     <p class="yr" style="margin-bottom:30px">2027</p>
     <svg class="pin" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 22s7-6.6 7-12.2A7 7 0 0 0 5 9.8C5 15.4 12 22 12 22Z" fill="#7a1b2c"/><circle cx="12" cy="9.8" r="2.8" fill="#e2c27f"/></svg>
     <p class="venue">V.S. Chellam Saraswathy Maaligai</p>
@@ -273,6 +343,7 @@ h2{font:700 clamp(22px,5vw,28px)/1.2 Cinzel,serif;letter-spacing:.06em;color:var
 <style>
 footer{text-align:center;padding-bottom:110px;background:linear-gradient(180deg,transparent,rgba(122,27,44,.12))}
 .e1{font:600 clamp(19px,4.6vw,24px)/1.35 Cinzel,serif;color:var(--ink);margin:0 0 18px}
+.e2 .nw{display:block;white-space:nowrap}.e2 .hh{display:block;margin:6px 0}
 .e2{font-size:clamp(36px,9vw,50px);margin:0 0 18px}
 .e2 i{font-style:normal;color:var(--pink);font-family:serif;font-size:.6em}
 .e3{max-width:34ch;margin:0 auto;font-style:italic;color:var(--soft)}
@@ -283,7 +354,7 @@ footer{text-align:center;padding-bottom:110px;background:linear-gradient(180deg,
 <footer>
   <svg class="orn" aria-hidden="true"><use href="#orn"/></svg>
   <p class="e1 rv">Two Souls. One Journey. Endless Love.</p>
-  <p class="e2 script rv">S. Dineshkumar <i>❤</i> M. Atchaya</p>
+  <p class="e2 script rv"><span class="nw">S. Dineshkumar</span><i class="hh">❤</i><span class="nw">M. Atchaya</span></p>
   <p class="e3 rv">Thank you for being a part of our happiness. Your love and blessings mean everything to us.</p>
   <svg class="lamp" viewBox="0 0 64 84" aria-hidden="true"><path class="flame" d="M32 6c7 10 8 16 0 23c-8-7-7-13 0-23Z" fill="#f0a52a"/><path d="M12 33h40q-4 12-20 12T12 33Z" fill="url(#gg)"/><path d="M28 45h8v24h-8Z" fill="url(#gg)"/><path d="M15 78h34l-4-8H19Z" fill="url(#gg)"/></svg>
 </footer>
@@ -292,8 +363,8 @@ footer{text-align:center;padding-bottom:110px;background:linear-gradient(180deg,
 <script>
 {
 const SITE_URL='';
-const MUSIC_FILE='';
-const WEDDING=new Date('2027-02-02T00:00:00+05:30');
+const MUSIC_LIST=['vinnai-thaandi-varuvaayaasdacreation-arrahman-thamarai.mp3','anbil-avan-song-bgm-whatsapp-status.mp3'];const MUSIC_FILE=MUSIC_LIST[0];
+const WEDDING=new Date('2027-02-01T00:00:00+05:30');
 const PHOTOS=[['g-selfie.jpg','Dineshkumar and Atchaya together'],['g-painting.jpg','A watercolour portrait of the couple'],['groom.jpg','S. Dineshkumar'],['bride.jpg','M. Atchaya']];
 const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
 const $=s=>document.querySelector(s);
@@ -327,8 +398,8 @@ track.addEventListener('keydown',e=>{if(e.key==='ArrowLeft'){e.preventDefault();
 const galRO=new ResizeObserver(flow);galRO.observe(track);
 
 // calendar: February 2027 starts on a Monday
-{let h='',d=1;const first=(new Date(2027,1,1).getDay()+6)%7;for(let w=0;w<6&&d<=28;w++){h+='<tr>';for(let k=0;k<7;k++){if((w===0&&k<first)||d>28){h+='<td></td>'}else{h+=`<td${d===2?' class="hd"':''}><span>${d}</span></td>`;d++}}h+='</tr>'}$('#calBody').innerHTML=h;}
-const gcal='https://calendar.google.com/calendar/render?action=TEMPLATE&text='+encodeURIComponent('Wedding of S. Dineshkumar & M. Atchaya')+'&dates=20270202/20270203&location='+encodeURIComponent('V.S. Chellam Saraswathy Maaligai, 136 G, Kamarajar Salai, Pankajam Colony, Madurai, Tamil Nadu 625009')+'&details='+encodeURIComponent('Invitation: '+SITE_URL);
+{let h='',d=1;const first=(new Date(2027,1,1).getDay()+6)%7;for(let w=0;w<6&&d<=28;w++){h+='<tr>';for(let k=0;k<7;k++){if((w===0&&k<first)||d>28){h+='<td></td>'}else{h+=`<td${d===1?' class="hd"':''}><span>${d}</span></td>`;d++}}h+='</tr>'}$('#calBody').innerHTML=h;}
+const gcal='https://calendar.google.com/calendar/render?action=TEMPLATE&text='+encodeURIComponent('Wedding of S. Dineshkumar & M. Atchaya')+'&dates=20270201/20270202&location='+encodeURIComponent('V.S. Chellam Saraswathy Maaligai, 136 G, Kamarajar Salai, Pankajam Colony, Madurai, Tamil Nadu 625009')+'&details='+encodeURIComponent('Invitation: '+SITE_URL);
 $('#calBtn').href=gcal;
 
 // countdown
@@ -362,7 +433,7 @@ $('#heart').addEventListener('click',e=>{if(reduce)return;const r=e.currentTarge
 
 // sharing
 const url=SITE_URL||location.href.split('#')[0];
-$('#waBtn').href='https://wa.me/?text='+encodeURIComponent(`You are warmly invited to the wedding of S. Dineshkumar & M. Atchaya ❤\nTuesday, February 02, 2027 · V.S. Chellam Saraswathy Maaligai, Madurai.\nOpen the invitation: ${url}`);
+$('#waBtn').href='https://wa.me/?text='+encodeURIComponent(`You are warmly invited to the wedding of S. Dineshkumar & M. Atchaya ❤\nMonday, February 01, 2027 · V.S. Chellam Saraswathy Maaligai, Madurai.\nOpen the invitation: ${url}`);
 $('#copyBtn').addEventListener('click',async()=>{try{await navigator.clipboard.writeText(url);$('#copied').textContent='Link copied. Paste it anywhere to share.'}catch(e){$('#copied').textContent=url}});
 
 // music: an uploaded MP3 if one is set, otherwise an original nadaswaram-style melody over a drone, made in the browser
@@ -392,12 +463,25 @@ function build(){ac=new (window.AudioContext||window.webkitAudioContext)();maste
 function set(on){playing=on;mBtn.innerHTML=on?ON:OFF;mBtn.setAttribute('aria-pressed',on);mBtn.setAttribute('aria-label',on?'Mute music':'Play music');mBtn.classList.toggle('on',on);
  if(audio){if(on)audio.play().catch(()=>set(false));else audio.pause();return}
  if(!ac)return;if(on&&ac.state==='suspended')ac.resume();const t=ac.currentTime;master.gain.cancelScheduledValues(t);master.gain.setValueAtTime(master.gain.value,t);master.gain.linearRampToValueAtTime(on?.6:0,t+(on?2.5:.6))}
-function start(){try{if(MUSIC_FILE&&!audio){audio=new Audio(MUSIC_FILE);audio.loop=true;audio.volume=.6}else if(!MUSIC_FILE&&!ac)build();set(true)}catch(e){mBtn.style.display='none'}}
+function start(){try{if(MUSIC_FILE&&!audio){audio=new Audio(MUSIC_FILE);audio.volume=.6;let mi=0;audio.addEventListener('ended',()=>{mi=(mi+1)%MUSIC_LIST.length;audio.src=MUSIC_LIST[mi];audio.play().catch(()=>set(false))})}else if(!MUSIC_FILE&&!ac)build();set(true)}catch(e){mBtn.style.display='none'}}
 mBtn.addEventListener('click',()=>{if(!ac&&!audio)start();else set(!playing)});
+
+// gentle auto-scroll after opening: tap/click anywhere pauses it, tap again resumes from the same spot; manual scrolling also pauses it
+let autoOn=false,autoInit=false,autoRaf=0;
+function autoStep(){cancelAnimationFrame(autoRaf);const de=document.documentElement;let last=0,pos=scrollY;de.style.scrollBehavior='auto';
+ const step=t=>{if(!autoOn){de.style.scrollBehavior='';return}
+  if(last){pos+=38*(t-last)/1000;scrollTo(0,pos)}last=t;
+  if(pos>=de.scrollHeight-innerHeight-2){autoOn=false;de.style.scrollBehavior='';return}
+  autoRaf=requestAnimationFrame(step)};autoRaf=requestAnimationFrame(step)}
+function autoSet(on){if(on===autoOn)return;autoOn=on;if(on)autoStep()}
+function autoScroll(){if(autoInit||reduce)return;autoInit=true;autoSet(true);
+ const pause=()=>autoSet(false);
+ ['wheel','touchmove','keydown'].forEach(e=>addEventListener(e,pause,{passive:true}));
+ addEventListener('click',e=>{if(e.target.closest('a,button,input,textarea,select,summary'))return;autoSet(!autoOn)})}
 
 // open
 const op=$('#opener');
-$('#openBtn').addEventListener('click',()=>{op.classList.add('gone');document.body.classList.remove('locked');petalMax=Math.round(6+8*Math.min(1,W/1100));start();setTimeout(()=>op.remove(),1300);flow();if(!reduce){st.classList.add('ringing');setTimeout(()=>st.classList.remove('ringing'),4300)}});
+$('#openBtn').addEventListener('click',()=>{op.classList.add('gone');document.body.classList.remove('locked');petalMax=Math.round(6+8*Math.min(1,W/1100));start();setTimeout(()=>op.remove(),1300);flow();setTimeout(autoScroll,3500);if(!reduce){st.classList.add('ringing');setTimeout(()=>st.classList.remove('ringing'),4300)}});
 }
 </script>
 </body>
