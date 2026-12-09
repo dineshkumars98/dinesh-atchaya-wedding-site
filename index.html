@@ -11,7 +11,7 @@
 <meta name="theme-color" content="#7a1b2c">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700&family=EB+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Pinyon+Script&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700&family=EB+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Pinyon+Script&family=Noto+Serif+Tamil:wght@400;600;700&display=swap" rel="stylesheet">
 <style>
 /* VOICE occasion: hushed, traditional, tender
    IDEA a Madurai palace-style wedding card: ivory parchment, gold scalloped arches, brass bells, bougainvillea
@@ -263,11 +263,19 @@ h2{font:700 clamp(22px,5vw,28px)/1.2 Cinzel,serif;letter-spacing:.06em;color:var
 
 <style>
 #gallery{text-align:center;padding-inline:0}
-.track{display:flex;gap:0;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;padding:14px 0 20px;perspective:1000px}
-.track::-webkit-scrollbar{display:none}
-.slide{flex:0 0 62%;scroll-snap-align:center;padding:0 2%}
-.slide:first-child{margin-left:19%}.slide:last-child{margin-right:19%}
-.slide img{display:block;width:100%;aspect-ratio:3/4.2;object-fit:cover;border-radius:12px;box-shadow:0 14px 34px rgba(60,10,20,.3);transition:transform .35s ease,filter .35s ease;will-change:transform}
+.cf{position:relative;aspect-ratio:1/.98;perspective:1300px;overflow:hidden;touch-action:pan-y;user-select:none;-webkit-user-select:none;outline-offset:-4px;margin-bottom:6px}
+.cf .slide{position:absolute;left:50%;top:3%;width:58%;height:92%;margin-left:-29%;border-radius:14px;overflow:hidden;cursor:pointer;background:#e9d3b0;box-shadow:0 18px 40px rgba(60,10,20,.34);transition:transform 1s cubic-bezier(.22,.8,.25,1),opacity .9s ease,filter .9s ease;will-change:transform,opacity;backface-visibility:hidden}
+.cf .slide img{display:block;width:100%;height:100%;object-fit:cover;pointer-events:none;transform:scale(1.02)}
+.cf .slide.on{cursor:default;box-shadow:0 24px 54px rgba(60,10,20,.42),0 0 0 1.5px rgba(184,138,62,.7)}
+.cf .slide.on img{animation:kb 7s ease-in-out infinite alternate}
+.cf .slide.on::after{content:"";position:absolute;inset:0;background:linear-gradient(105deg,transparent 35%,rgba(255,246,222,.38) 50%,transparent 65%);transform:translateX(-120%);animation:shine 4.5s ease-in-out 1s infinite;pointer-events:none}
+@keyframes kb{from{transform:scale(1.02) translate(0,0)}to{transform:scale(1.12) translate(-1.5%,-1.5%)}}
+@keyframes shine{0%,55%{transform:translateX(-120%)}100%{transform:translateX(120%)}}
+.gbar{width:120px;height:2px;margin:14px auto 0;border-radius:2px;background:rgba(184,138,62,.3);overflow:hidden}
+.gbar i{display:block;height:100%;width:100%;background:var(--gold);transform-origin:0 50%;transform:scaleX(0)}
+.gbar.run i{animation:gbar var(--gt,3.4s) linear forwards}
+@keyframes gbar{to{transform:scaleX(1)}}
+@media(prefers-reduced-motion:reduce){.cf .slide.on img,.cf .slide.on::after{animation:none}}
 .gnav{display:flex;align-items:center;justify-content:center;gap:18px;color:var(--soft)}
 .gnav button{width:44px;height:44px;border-radius:50%;border:1.5px solid var(--gold);background:var(--paper);color:var(--ink);font-size:22px;cursor:pointer}
 #gcount{font:500 15px/1 Cinzel,serif;letter-spacing:.1em;min-width:60px}
@@ -276,6 +284,7 @@ h2{font:700 clamp(22px,5vw,28px)/1.2 Cinzel,serif;letter-spacing:.06em;color:var
   <h2 class="rv">Photo Gallery</h2><svg class="orn" aria-hidden="true"><use href="#orn"/></svg>
   <div class="track" id="track" tabindex="0" aria-label="Photo gallery, use arrow keys to browse"></div>
   <div class="gnav"><button type="button" id="gPrev" aria-label="Previous photo">‹</button><span id="gcount">1 / 1</span><button type="button" id="gNext" aria-label="Next photo">›</button></div>
+  <div class="gbar" aria-hidden="true"><i></i></div>
 </section>
 
 <style>
@@ -383,19 +392,38 @@ let seed=7;const rnd=()=>(seed=seed*16807%2147483647)/2147483647;
 // hero: reveal the names when the front page is in view
 const st=$('#stage');{const hio=new IntersectionObserver(es=>{if(es[0].isIntersecting){st.classList.add('shown');hio.disconnect()}},{threshold:.2});hio.observe(st);}
 
-// gallery
-const track=$('#track');
-track.innerHTML=PHOTOS.map(([src,alt],i)=>`<div class="slide"><img src="${src}" alt="${alt}" loading="${i<2?'eager':'lazy'}"></div>`).join('');
-const slides=[...track.children];let gi=0;
-function flow(){const c=track.scrollLeft+track.clientWidth/2;let best=0,bd=1e9;
- slides.forEach((s,i)=>{const m=s.offsetLeft+s.offsetWidth/2,d=(m-c)/s.offsetWidth;if(Math.abs(d)<bd){bd=Math.abs(d);best=i}
-  const im=s.firstChild;if(!reduce){const k=Math.max(-1.4,Math.min(1.4,d));im.style.transform=`rotateY(${-k*28}deg) scale(${1-Math.min(.18,Math.abs(k)*.15)})`;im.style.filter=`brightness(${1-Math.min(.25,Math.abs(k)*.2)})`}});
- gi=best;$('#gcount').textContent=`${gi+1} / ${slides.length}`;}
-const go=i=>{const s=slides[(i+slides.length)%slides.length];track.scrollTo({left:s.offsetLeft+s.offsetWidth/2-track.clientWidth/2,behavior:reduce?'auto':'smooth'})};
-track.addEventListener('scroll',()=>requestAnimationFrame(flow),{passive:true});
-$('#gPrev').addEventListener('click',()=>go(gi-1));$('#gNext').addEventListener('click',()=>go(gi+1));
-track.addEventListener('keydown',e=>{if(e.key==='ArrowLeft'){e.preventDefault();go(gi-1)}if(e.key==='ArrowRight'){e.preventDefault();go(gi+1)}});
-const galRO=new ResizeObserver(flow);galRO.observe(track);
+// gallery: 3D coverflow that turns by itself (pauses while a guest is interacting or the section is off-screen)
+const track=$('#track');track.classList.add('cf');
+track.innerHTML=PHOTOS.map(([src,alt],i)=>`<div class="slide"><img src="${src}" alt="${alt}" loading="${i<2?'eager':'lazy'}" draggable="false"></div>`).join('');
+const slides=[...track.children],GN=slides.length,GLIM=Math.floor(GN/2);let gi=0;
+const off=slides.map((_,i)=>i>GN/2?i-GN:i);
+function place(i,tele){const s=slides[i],d=off[i],a=Math.abs(d);
+ const vis=a<=1?1:(a===2&&GN>=5?.55:0);
+ if(tele){s.style.transition='none';s.style.opacity=0}
+ s.style.transform=`translateX(${d*60}%) translateZ(${-a*150}px) rotateY(${-d*40}deg) scale(${1-Math.min(a,2)*.06})`;
+ s.style.zIndex=10-a;s.style.filter=`brightness(${1-Math.min(a,2)*.16})`;s.style.pointerEvents=vis?'auto':'none';
+ s.classList.toggle('on',d===0);s.setAttribute('aria-hidden',d===0?'false':'true');
+ if(tele){void s.offsetWidth;s.style.transition='';}
+ s.style.opacity=vis}
+function render(tele){slides.forEach((_,i)=>place(i,tele&&tele[i]));$('#gcount').textContent=`${gi+1} / ${GN}`}
+function step(dir){gi=(gi+dir+GN)%GN;const tele={};
+ for(let i=0;i<GN;i++){off[i]-=dir;if(off[i]>GLIM){off[i]-=GN;tele[i]=true}else if(off[i]<-GLIM){off[i]+=GN;tele[i]=true}}
+ render(tele);restartBar()}
+const go=i=>{let d=((i-gi)%GN+GN)%GN;if(d>GN/2)d-=GN;const dir=d<0?-1:1;for(let k=0;k<Math.abs(d);k++)step(dir)};
+function flow(){render()}
+// autoplay
+const GAP=3400;let gTimer=0,gPause=0,gSeen=false;const bar=$('.gbar');
+function restartBar(){if(!bar)return;bar.classList.remove('run');void bar.offsetWidth;if(gSeen&&!gPause&&!reduce){bar.style.setProperty('--gt',GAP+'ms');bar.classList.add('run')}}
+function tick(){clearTimeout(gTimer);if(gSeen&&!gPause&&!reduce)gTimer=setTimeout(()=>{step(1);tick()},GAP)}
+function hold(ms){gPause=1;clearTimeout(gTimer);bar&&bar.classList.remove('run');clearTimeout(hold.t);if(ms)hold.t=setTimeout(()=>{gPause=0;restartBar();tick()},ms)}
+$('#gPrev').addEventListener('click',()=>{step(-1);hold(7000)});$('#gNext').addEventListener('click',()=>{step(1);hold(7000)});
+track.addEventListener('keydown',e=>{if(e.key==='ArrowLeft'){e.preventDefault();step(-1);hold(7000)}if(e.key==='ArrowRight'){e.preventDefault();step(1);hold(7000)}});
+slides.forEach((s,i)=>s.addEventListener('click',()=>{if(off[i]!==0){go(i);hold(7000)}}));
+let px=null;track.addEventListener('pointerdown',e=>{px=e.clientX;hold(0)});
+addEventListener('pointerup',e=>{if(px===null)return;const dx=e.clientX-px;px=null;if(Math.abs(dx)>40){step(dx<0?1:-1)}hold(6000)});
+track.addEventListener('pointerenter',e=>{if(e.pointerType==='mouse')hold(0)});track.addEventListener('pointerleave',e=>{if(e.pointerType==='mouse')hold(2500)});
+new IntersectionObserver(([en])=>{gSeen=en.isIntersecting;if(gSeen){restartBar();tick()}else{clearTimeout(gTimer);bar&&bar.classList.remove('run')}},{threshold:.5}).observe(track);
+render();
 
 // calendar: February 2027 starts on a Monday
 {let h='',d=1;const first=(new Date(2027,1,1).getDay()+6)%7;for(let w=0;w<6&&d<=28;w++){h+='<tr>';for(let k=0;k<7;k++){if((w===0&&k<first)||d>28){h+='<td></td>'}else{h+=`<td${d===1?' class="hd"':''}><span>${d}</span></td>`;d++}}h+='</tr>'}$('#calBody').innerHTML=h;}
@@ -433,8 +461,8 @@ $('#heart').addEventListener('click',e=>{if(reduce)return;const r=e.currentTarge
 
 // sharing
 const url=SITE_URL||location.href.split('#')[0];
-$('#waBtn').href='https://wa.me/?text='+encodeURIComponent(`You are warmly invited to the wedding of S. Dineshkumar & M. Atchaya ❤\nMonday, February 01, 2027 · V.S. Chellam Saraswathy Maaligai, Madurai.\nOpen the invitation: ${url}`);
-$('#copyBtn').addEventListener('click',async()=>{try{await navigator.clipboard.writeText(url);$('#copied').textContent='Link copied. Paste it anywhere to share.'}catch(e){$('#copied').textContent=url}});
+
+$('#copyBtn').addEventListener('click',async()=>{try{const u=window.shareUrl?window.shareUrl():url;await navigator.clipboard.writeText(u);$('#copied').textContent=window.shareMsg?window.shareMsg():'Link copied. Paste it anywhere to share.'}catch(e){$('#copied').textContent=url}});
 
 // music: an uploaded MP3 if one is set, otherwise an original nadaswaram-style melody over a drone, made in the browser
 const mBtn=$('#music');let ac=null,master=null,playing=false,audio=null;
@@ -483,6 +511,90 @@ function autoScroll(){if(autoInit||reduce)return;autoInit=true;autoSet(true);
 const op=$('#opener');
 $('#openBtn').addEventListener('click',()=>{op.classList.add('gone');document.body.classList.remove('locked');petalMax=Math.round(6+8*Math.min(1,W/1100));start();setTimeout(()=>op.remove(),1300);flow();setTimeout(autoScroll,3500);if(!reduce){st.classList.add('ringing');setTimeout(()=>st.classList.remove('ringing'),4300)}});
 }
+</script>
+<style>
+#lang{position:fixed;top:12px;right:12px;z-index:40;display:flex;gap:2px;padding:3px;border-radius:999px;background:rgba(251,240,222,.92);border:1px solid rgba(184,138,62,.7);box-shadow:0 4px 14px rgba(40,0,10,.25);backdrop-filter:blur(4px)}
+#lang button{min-width:44px;height:30px;padding:0 12px;border:0;border-radius:999px;background:transparent;color:var(--ink);font:600 13px/1 Cinzel,serif;letter-spacing:.06em;cursor:pointer}
+#lang button[data-l=ta]{font-family:"Noto Serif Tamil","Latin Modern Roman",serif;font-size:13px;letter-spacing:0}
+#lang button[aria-pressed=true]{background:var(--ink);color:#fbefd9}
+html[lang=ta] body,html[lang=ta] h1,html[lang=ta] h2,html[lang=ta] h3,html[lang=ta] p,html[lang=ta] b,html[lang=ta] small,html[lang=ta] span,html[lang=ta] th,html[lang=ta] .btn,html[lang=ta] .script,html[lang=ta] .hn,html[lang=ta] .full,html[lang=ta] .cn-name{font-family:"Noto Serif Tamil","Mukta Malar",serif!important;letter-spacing:0!important;text-transform:none!important}
+html[lang=ta] .script,html[lang=ta] .hn{font-weight:600;line-height:1.3}
+html[lang=ta] .hn{font-size:7.6cqw}
+html[lang=ta] .env .nm{font-size:clamp(32px,9vw,46px)}
+html[lang=ta] .cn-name{font-size:clamp(34px,9.5vw,46px);line-height:1.3}
+html[lang=ta] .pair-name{font-size:clamp(24px,6vw,32px);line-height:1.4}
+html[lang=ta] .e2{font-size:clamp(28px,7.5vw,38px);line-height:1.35}
+html[lang=ta] .forever{font-size:clamp(28px,7vw,38px)}
+html[lang=ta] .ann{font-size:clamp(15px,3.8vw,18px);line-height:1.7}
+html[lang=ta] .ttl,html[lang=ta] h2{line-height:1.5}
+html[lang=ta] .cn-ini,html[lang=ta] .tm,html[lang=ta] .dt,html[lang=ta] .day,html[lang=ta] .cdt{white-space:normal;font-size:clamp(13px,3.4vw,15px)}
+html[lang=ta] .ev .day b{font-size:30px}
+html[lang=ta] .par b{font-size:clamp(12px,3.2vw,14.5px);line-height:1.6}
+html[lang=ta] .cd span{font-size:10.5px;line-height:1.3}
+</style>
+<div id="lang" role="group" aria-label="Language / மொழி"><button type="button" data-l="en" aria-pressed="true">EN</button><button type="button" data-l="ta" aria-pressed="false">தமிழ்</button></div>
+<script>
+(function(){
+const TA={
+'Two Hearts. One Beautiful Journey.':'இரு உள்ளங்கள். ஓர் அழகிய பயணம்.',
+'Dineshkumar':'தினேஷ்குமார்','Atchaya':'அட்சயா',
+'S. Dineshkumar':'எஸ். தினேஷ்குமார்','M. Atchaya':'எம். அட்சயா',
+'S. Dineshkumar & M. Atchaya':'எஸ். தினேஷ்குமார் & எம். அட்சயா',
+'February 01, 2027':'பிப்ரவரி 01, 2027',
+'Cordially invite you':'உங்களை அன்புடன் அழைக்கிறோம்',
+'Open Invitation':'அழைப்பிதழைத் திறக்க',
+'Together with our families, we invite you to celebrate the beginning of our forever.':'எங்கள் குடும்பத்தினருடன் இணைந்து, எங்கள் வாழ்வின் புதிய தொடக்கத்தைக் கொண்டாட உங்களை அன்புடன் அழைக்கிறோம்.',
+'Monday':'திங்கள்','Sunday':'ஞாயிறு','February':'பிப்ரவரி','January':'ஜனவரி',
+'CEREMONY INFO':'திருமண விவரங்கள்',
+'Mr. & Mrs.':'திரு & திருமதி',
+'V. Sivakumar':'வி. சிவகுமார்','S. Devaki':'எஸ். தேவகி','P. Madhavan':'பி. மாதவன்','M. Agilandeeswari':'எம். அகிலாண்டேஸ்வரி',
+'We joyfully announce':'எங்கள் செல்வங்களின்','the wedding of our children':'திருமணத்தை மகிழ்வுடன் அறிவிக்கிறோம்',
+'Engagement':'நிச்சயதார்த்தம்','Wedding Ceremony':'திருமண விழா',
+'STARTING FROM 6:00 PM':'மாலை 6:00 மணி முதல்','AT 5:30 AM':'காலை 5:30 மணிக்கு',
+'V.S. Chellam Saraswathy Maaligai, Madurai':'வி.எஸ். செல்லம் சரஸ்வதி மாளிகை, மதுரை',
+'V.S. Chellam Saraswathy Maaligai':'வி.எஸ். செல்லம் சரஸ்வதி மாளிகை',
+'A/C Marriage Hall':'குளிரூட்டப்பட்ட திருமண மண்டபம்',
+'136 G, Kamarajar Salai, Pankajam Colony, Kamarajar Salai, Madurai, Tamil Nadu 625009.':'136 G, காமராஜர் சாலை, பங்கஜம் காலனி, காமராஜர் சாலை, மதுரை, தமிழ்நாடு 625009.',
+'Wedding Invitation':'திருமண அழைப்பிதழ்',
+'With the blessings of the Almighty and our beloved families,':'இறைவனின் அருளாலும், எங்கள் அன்பான குடும்பத்தினரின் ஆசியாலும்,',
+'Two hearts are coming together to begin a beautiful journey of love, happiness and togetherness.':'அன்பும் மகிழ்ச்சியும் ஒற்றுமையும் நிறைந்த அழகிய பயணத்தைத் தொடங்க இரு உள்ளங்கள் இணைகின்றன.',
+'We cordially invite you to grace the auspicious occasion of our wedding and bless us as we begin our new chapter together.':'எங்கள் திருமண நன்னாளில் தாங்கள் வருகை தந்து, புதிய வாழ்வைத் தொடங்கும் எங்களை வாழ்த்துமாறு அன்புடன் அழைக்கிறோம்.',
+'Your presence and blessings will make our celebration even more special.':'தங்கள் வருகையும் ஆசியும் எங்கள் மகிழ்ச்சியை மேலும் சிறப்பாக்கும்.',
+'The Couple':'மணமக்கள்','The Groom':'மணமகன்','The Bride':'மணமகள்','Bride':'மணமகள்','Groom':'மணமகன்','· Groom':'·  மணமகன்',
+'Photo Gallery':'புகைப்படத் தொகுப்பு','The Wedding Celebration':'திருமணக் கொண்டாட்டம்',
+'Get Directions':'வழித்தடம் பார்க்க','Add to Calendar':'நாள்காட்டியில் சேர்க்க',
+'February 2027':'பிப்ரவரி 2027',
+'Mo':'தி','Tu':'செ','We':'பு','Th':'வி','Fr':'வெ','Sa':'ச','Su':'ஞா',
+'Countdown':'திருமணத்திற்கு இன்னும்','Days':'நாட்கள்','Hours':'மணி','Minutes':'நிமிடம்','Seconds':'வினாடி',
+'Celebrating Our Forever':'எங்கள் வாழ்வின் புதிய தொடக்கம்',
+'Share Our Joy':'எங்கள் மகிழ்ச்சியைப் பகிருங்கள்',
+'Send this invitation to family and friends on WhatsApp.':'இந்த அழைப்பிதழை குடும்பத்தினர், நண்பர்களுக்கு வாட்ஸ்அப்பில் அனுப்புங்கள்.',
+'Share on WhatsApp':'வாட்ஸ்அப்பில் பகிர்','Copy Link':'இணைப்பை நகலெடு',
+'Two Souls. One Journey. Endless Love.':'இரு ஆன்மாக்கள். ஒரே பயணம். முடிவில்லா அன்பு.',
+'Thank you for being a part of our happiness. Your love and blessings mean everything to us.':'எங்கள் மகிழ்ச்சியில் பங்கேற்றதற்கு நன்றி. உங்கள் அன்பும் ஆசியும் எங்களுக்கு எல்லாமே.'
+};
+Object.keys(TA).forEach(k=>{TA[k]=TA[k].replace(/(^|\s)([^\s.]{1,4}\.) (?=\S)/g,'$1$2\u00a0')});
+const nodes=[];
+const w=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT,{acceptNode:n=>/^(SCRIPT|STYLE)$/.test(n.parentNode.nodeName)||!n.nodeValue.trim()?NodeFilter.FILTER_REJECT:NodeFilter.FILTER_ACCEPT});
+let n;while((n=w.nextNode())){const k=n.nodeValue.trim().replace(/\s+/g,' ');if(Object.prototype.hasOwnProperty.call(TA,k))nodes.push([n,n.nodeValue,TA[k]])}
+const WA={
+en:['🙏 *|| திருமண அழைப்பிதழ் ||* 🙏','*|| Wedding Invitation ||*','','_With the blessings of the Almighty and our beloved families,_','we joyfully invite you to the wedding of','','🌺 *S. Dineshkumar* ❤️ *M. Atchaya* 🌺','','💍 *Engagement*','📅 Sunday, 31 January 2027','🕕 Evening, from 6:00 PM','','🔔 *Wedding Ceremony*','📅 Monday, 01 February 2027','🕠 Morning, 5:30 AM','','📍 *V.S. Chellam Saraswathy Maaligai*','A/C Marriage Hall, 136 G, Kamarajar Salai, Madurai - 625009','','💌 *View your invitation:*','{URL}','','_Your presence and blessings will make our celebration even more special._ 🙏'],
+ta:['🙏 *|| திருமண அழைப்பிதழ் ||* 🙏','','_இறைவனின் அருளாலும், எங்கள் அன்பான குடும்பத்தினரின் ஆசியாலும்,_','எங்கள் திருமணத்திற்கு உங்களை அன்புடன் அழைக்கிறோம்','','🌺 *எஸ். தினேஷ்குமார்* ❤️ *எம். அட்சயா* 🌺','','💍 *நிச்சயதார்த்தம்*','📅 ஞாயிறு, 31 ஜனவரி 2027','🕕 மாலை 6:00 மணி முதல்','','🔔 *திருமண விழா*','📅 திங்கள், 01 பிப்ரவரி 2027','🕠 காலை 5:30 மணிக்கு','','📍 *வி.எஸ். செல்லம் சரஸ்வதி மாளிகை*','குளிரூட்டப்பட்ட திருமண மண்டபம், 136 G, காமராஜர் சாலை, மதுரை - 625009','','💌 *அழைப்பிதழைக் காண:*','{URL}','','_தங்கள் வருகையும் ஆசியும் எங்கள் மகிழ்ச்சியை மேலும் சிறப்பாக்கும்._ 🙏']};
+let lang='en';
+const base=()=>{const u=new URL(location.href);u.hash='';u.searchParams.delete('lang');return u.toString()};
+window.shareUrl=()=>{const u=new URL(base());if(lang==='ta')u.searchParams.set('lang','ta');return u.toString()};
+window.shareMsg=()=>({en:'Link copied. Paste it anywhere to share.',ta:'இணைப்பு நகலெடுக்கப்பட்டது. எங்கும் ஒட்டிப் பகிரலாம்.'})[lang];
+function apply(l){lang=l;document.documentElement.lang=l;
+ nodes.forEach(([nd,orig,ta])=>{nd.nodeValue=l==='ta'?orig.replace(orig.trim(),()=>ta):orig});
+ document.querySelectorAll('#lang button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.l===l));
+ const wa=document.getElementById('waBtn');if(wa)wa.href='https://wa.me/?text='+encodeURIComponent(WA[l].join('\n').replace('{URL}',window.shareUrl()));
+ const c=document.getElementById('copied');if(c)c.textContent='';
+ document.title=l==='ta'?'தினேஷ்குமார் & அட்சயா திருமணம்':document.title.replace(/^.*$/,'Dineshkumar & Atchaya Wedding');
+ try{localStorage.setItem('wl',l)}catch(e){}}
+document.querySelectorAll('#lang button').forEach(b=>b.addEventListener('click',()=>apply(b.dataset.l)));
+let init='en';try{init=new URLSearchParams(location.search).get('lang')||localStorage.getItem('wl')||((navigator.language||'').toLowerCase().startsWith('ta')?'ta':'en')}catch(e){}
+apply(init==='ta'?'ta':'en');
+})();
 </script>
 </body>
 </html>
