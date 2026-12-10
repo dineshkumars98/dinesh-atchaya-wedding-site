@@ -372,7 +372,7 @@ footer{text-align:center;padding-bottom:110px;background:linear-gradient(180deg,
 <script>
 {
 const SITE_URL='';
-const MUSIC_LIST=['vinnai-thaandi-varuvaayaasdacreation-arrahman-thamarai.mp3','anbil-avan-song-bgm-whatsapp-status.mp3'];const MUSIC_FILE=MUSIC_LIST[0];
+const MUSIC_LIST=['bgm-1-normalized.mp3','bgm-2-normalized.mp3'];const MUSIC_FILE=MUSIC_LIST[0];
 const WEDDING=new Date('2027-02-01T00:00:00+05:30');
 const PHOTOS=[['g-selfie.jpg','Dineshkumar and Atchaya together'],['g-painting.jpg','A watercolour portrait of the couple'],['groom.jpg','S. Dineshkumar'],['bride.jpg','M. Atchaya']];
 const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -488,11 +488,23 @@ function build(){ac=new (window.AudioContext||window.webkitAudioContext)();maste
   else env.gain.setTargetAtTime(0,nt,.12);
   nt+=d;i++;if(i%tune.length===0){env.gain.setTargetAtTime(0,nt,.2);nt+=beat*3}}}
  sched();setInterval(sched,250)}
-function set(on){playing=on;mBtn.innerHTML=on?ON:OFF;mBtn.setAttribute('aria-pressed',on);mBtn.setAttribute('aria-label',on?'Mute music':'Play music');mBtn.classList.toggle('on',on);
- if(audio){if(on)audio.play().catch(()=>set(false));else audio.pause();return}
- if(!ac)return;if(on&&ac.state==='suspended')ac.resume();const t=ac.currentTime;master.gain.cancelScheduledValues(t);master.gain.setValueAtTime(master.gain.value,t);master.gain.linearRampToValueAtTime(on?.6:0,t+(on?2.5:.6))}
-function start(){try{if(MUSIC_FILE&&!audio){audio=new Audio(MUSIC_FILE);audio.volume=.6;let mi=0;audio.addEventListener('ended',()=>{mi=(mi+1)%MUSIC_LIST.length;audio.src=MUSIC_LIST[mi];audio.play().catch(()=>set(false))})}else if(!MUSIC_FILE&&!ac)build();set(true)}catch(e){mBtn.style.display='none'}}
-mBtn.addEventListener('click',()=>{if(!ac&&!audio)start();else set(!playing)});
+function setUI(on){playing=on;mBtn.innerHTML=on?ON:OFF;mBtn.setAttribute('aria-pressed',on);mBtn.setAttribute('aria-label',on?'Mute music':'Play music');mBtn.classList.toggle('on',on)}
+// gapless player: both tracks are decoded once, then chained with a short overlap-crossfade so the loop never breaks or dips in volume
+const XF=1.0,VOL=1;
+async function makeWA(){const AC=window.AudioContext||window.webkitAudioContext;const ctx=new AC();
+ const bufs=await Promise.all(MUSIC_LIST.map(f=>fetch(f).then(r=>{if(!r.ok)throw new Error(f);return r.arrayBuffer()}).then(b=>new Promise((ok,no)=>ctx.decodeAudioData(b,ok,no)))));
+ const master=ctx.createGain();master.gain.value=0;master.connect(ctx.destination);
+ let idx=0,next=ctx.currentTime+.15;
+ function sched(){while(next<ctx.currentTime+6){const b=bufs[idx%bufs.length],src=ctx.createBufferSource(),g=ctx.createGain();src.buffer=b;src.connect(g).connect(master);
+  const t=next,e=t+b.duration;g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(1,t+XF);g.gain.setValueAtTime(1,e-XF);g.gain.linearRampToValueAtTime(0,e);src.start(t);idx++;next=e-XF}}
+ sched();setInterval(sched,1000);
+ return{set(on){const t=ctx.currentTime;master.gain.cancelScheduledValues(t);master.gain.setValueAtTime(master.gain.value,t);
+  if(on){ctx.resume();master.gain.linearRampToValueAtTime(VOL,t+1.2)}else{master.gain.linearRampToValueAtTime(0,t+.4);setTimeout(()=>{if(!playing)ctx.suspend()},450)}}}}
+function fallbackAudio(){audio=new Audio(MUSIC_LIST[0]);audio.volume=1;let mi=0;audio.addEventListener('ended',()=>{mi=(mi+1)%MUSIC_LIST.length;audio.src=MUSIC_LIST[mi];audio.play().catch(()=>setUI(false))});if(playing)audio.play().catch(()=>setUI(false))}
+function set(on){setUI(on);if(wa)wa.set(on);else if(audio){if(on)audio.play().catch(()=>setUI(false));else audio.pause()}}
+let wa=null,started=false;
+function start(){started=true;setUI(true);makeWA().then(p=>{wa=p;wa.set(playing)}).catch(()=>fallbackAudio())}
+mBtn.addEventListener('click',()=>{if(!started)start();else set(!playing)});
 
 // gentle auto-scroll after opening: tap/click anywhere pauses it, tap again resumes from the same spot; manual scrolling also pauses it
 let autoOn=false,autoInit=false,autoRaf=0;
