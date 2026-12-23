@@ -209,7 +209,7 @@ h2{font:700 clamp(22px,5vw,28px)/1.2 Cinzel,serif;letter-spacing:.06em;color:var
 
   <div class="ev eng rv">
     <h3>Engagement</h3>
-    <p class="vn">V.S. Chellam Saraswathy Maaligai, Madurai</p>
+    <p class="vn">V.S. Chellam Century Hall, Madurai</p>
     <p class="tm">STARTING FROM 6:00 PM</p>
     <div class="day"><span>Sunday</span><i></i><b>31</b><i></i><span>January</span></div>
     <p class="yr">2027</p>
@@ -571,8 +571,6 @@ const TA={
 'We joyfully announce':'எங்கள் செல்வங்களின்','the wedding of our children':'திருமணத்தை மகிழ்வுடன் அறிவிக்கிறோம்',
 'Engagement':'நிச்சயதார்த்தம்','Wedding Ceremony':'திருமண விழா',
 'STARTING FROM 6:00 PM':'மாலை 6:00 மணி முதல்','09:00 AM TO 10:30 AM':'காலை 9:00 முதல் 10:30 மணி வரை',
-'V.S. Chellam Saraswathy Maaligai, Madurai':'வி.எஸ். செல்லம் சரஸ்வதி மாளிகை, மதுரை',
-'V.S. Chellam Saraswathy Maaligai':'வி.எஸ். செல்லம் சரஸ்வதி மாளிகை',
 'V.S. Chellam Century Hall, Madurai':'வி.எஸ். செல்லம் செஞ்சுரி ஹால், மதுரை',
 'V.S. Chellam Century Hall':'வி.எஸ். செல்லம் செஞ்சுரி ஹால்',
 'A/C Marriage Hall':'குளிரூட்டப்பட்ட திருமண மண்டபம்',
@@ -600,8 +598,8 @@ const nodes=[];
 const w=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT,{acceptNode:n=>/^(SCRIPT|STYLE)$/.test(n.parentNode.nodeName)||!n.nodeValue.trim()?NodeFilter.FILTER_REJECT:NodeFilter.FILTER_ACCEPT});
 let n;while((n=w.nextNode())){const k=n.nodeValue.trim().replace(/\s+/g,' ');if(Object.prototype.hasOwnProperty.call(TA,k))nodes.push([n,n.nodeValue,TA[k]])}
 const WA={
-en:['🙏 *|| Wedding Invitation ||* 🙏','','_With the blessings of the Almighty and our beloved families,_','we joyfully invite you to the wedding of','','🌺 *S. Dineshkumar* ❤️ *M. Atchaya* 🌺','','💍 *Engagement*','📅 Sunday, 31 January 2027','🕕 Evening, from 6:00 PM','📍 V.S. Chellam Saraswathy Maaligai','','🔔 *Wedding Ceremony*','📅 Monday, 01 February 2027','🕘 Morning, 9:00 AM to 10:30 AM','','📍 *V.S. Chellam Century Hall*','A/C Marriage Hall, 136 G, Kamarajar Salai, Madurai - 625009','','💌 *View your invitation:*','{URL}','','_Your presence and blessings will make our celebration even more special._ 🙏'],
-ta:['🙏 *|| திருமண அழைப்பிதழ் ||* 🙏','','_இறைவனின் அருளாலும், எங்கள் அன்பான குடும்பத்தினரின் ஆசியாலும்,_','எங்கள் திருமணத்திற்கு உங்களை அன்புடன் அழைக்கிறோம்','','🌺 *எஸ். தினேஷ்குமார்* ❤️ *எம். அட்சயா* 🌺','','💍 *நிச்சயதார்த்தம்*','📅 ஞாயிறு, 31 ஜனவரி 2027','🕕 மாலை 6:00 மணி முதல்','📍 வி.எஸ். செல்லம் சரஸ்வதி மாளிகை','','🔔 *திருமண விழா*','📅 திங்கள், 01 பிப்ரவரி 2027','🕘 காலை 9:00 முதல் 10:30 மணி வரை','','📍 *வி.எஸ். செல்லம் செஞ்சுரி ஹால்*','குளிரூட்டப்பட்ட திருமண மண்டபம், 136 G, காமராஜர் சாலை, மதுரை - 625009','','💌 *அழைப்பிதழைக் காண:*','{URL}','','_தங்கள் வருகையும் ஆசியும் எங்கள் மகிழ்ச்சியை மேலும் சிறப்பாக்கும்._ 🙏']};
+en:['🙏 *|| Wedding Invitation ||* 🙏','','_With the blessings of the Almighty and our beloved families,_','we joyfully invite you to the wedding of','','🌺 *S. Dineshkumar* ❤️ *M. Atchaya* 🌺','','💍 *Engagement*','📅 Sunday, 31 January 2027','🕕 Evening, from 6:00 PM','📍 V.S. Chellam Century Hall','','🔔 *Wedding Ceremony*','📅 Monday, 01 February 2027','🕘 Morning, 9:00 AM to 10:30 AM','','📍 *V.S. Chellam Century Hall*','A/C Marriage Hall, 136 G, Kamarajar Salai, Madurai - 625009','','💌 *View your invitation:*','{URL}','','_Your presence and blessings will make our celebration even more special._ 🙏'],
+ta:['🙏 *|| திருமண அழைப்பிதழ் ||* 🙏','','_இறைவனின் அருளாலும், எங்கள் அன்பான குடும்பத்தினரின் ஆசியாலும்,_','எங்கள் திருமணத்திற்கு உங்களை அன்புடன் அழைக்கிறோம்','','🌺 *எஸ். தினேஷ்குமார்* ❤️ *எம். அட்சயா* 🌺','','💍 *நிச்சயதார்த்தம்*','📅 ஞாயிறு, 31 ஜனவரி 2027','🕕 மாலை 6:00 மணி முதல்','📍 வி.எஸ். செல்லம் செஞ்சுரி ஹால்','','🔔 *திருமண விழா*','📅 திங்கள், 01 பிப்ரவரி 2027','🕘 காலை 9:00 முதல் 10:30 மணி வரை','','📍 *வி.எஸ். செல்லம் செஞ்சுரி ஹால்*','குளிரூட்டப்பட்ட திருமண மண்டபம், 136 G, காமராஜர் சாலை, மதுரை - 625009','','💌 *அழைப்பிதழைக் காண:*','{URL}','','_தங்கள் வருகையும் ஆசியும் எங்கள் மகிழ்ச்சியை மேலும் சிறப்பாக்கும்._ 🙏']};
 let lang='en';
 const base=()=>{const u=new URL(location.href);u.hash='';u.searchParams.delete('lang');return u.toString()};
 window.shareUrl=()=>{const u=new URL(base());if(lang==='ta')u.searchParams.set('lang','ta');return u.toString()};
