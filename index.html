@@ -5,11 +5,11 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Dineshkumar &amp; Atchaya Wedding</title>
 <meta name="claude:search" content="An animated traditional South Indian wedding invitation website on ivory parchment with maroon script names inside a golden scalloped arch with a Ganesha motif, swinging golden bells with pearl strings, bougainvillea, a palace and domed pavilion beside a golden lake, a carved stone railing and roses. Guests open the invitation card, read the couple's names, invitation and portraits, browse a photo gallery, see the date on a calendar with a live countdown, get map directions, add it to their calendar and share it on WhatsApp. Like a palace-style e-invite or digital wedding card.">
-<meta name="description" content="With the blessings of our families, S. Dineshkumar and M. Atchaya invite you to their wedding on Monday, February 01, 2027 at V.S. Chellam Saraswathy Maaligai, Madurai.">
+<meta name="description" content="With the blessings of our families, S. Dineshkumar and M. Atchaya invite you to their wedding on Monday, February 01, 2027 at V.S. Chellam Century Hall, Madurai.">
 <meta property="og:title" content="S. Dineshkumar ❤ M. Atchaya · Wedding Invitation">
-<meta property="og:description" content="Monday, February 01, 2027 · V.S. Chellam Saraswathy Maaligai, Madurai. Your presence and blessings will make our celebration even more special.">
+<meta property="og:description" content="Monday, February 01, 2027 · V.S. Chellam Century Hall, Madurai. Your presence and blessings will make our celebration even more special.">
 <meta property="og:type" content="website">
-<meta property="og:image" content="https://dinesh-atchaya-wedding-site.onrender.com/invite-card.jpg">
+<meta property="og:image" content="https://dinesh-atchaya-wedding-site.onrender.com/invite-card.jpg?v=2">
 <meta property="og:image:width" content="1080">
 <meta property="og:image:height" content="1542">
 <meta property="og:image:alt" content="Wedding invitation of Dineshkumar and Atchaya, Monday 01 February 2027, Madurai">
@@ -216,8 +216,8 @@ h2{font:700 clamp(22px,5vw,28px)/1.2 Cinzel,serif;letter-spacing:.06em;color:var
   </div>
   <div class="ev rv">
     <h3>Wedding Ceremony</h3>
-    <p class="vn">V.S. Chellam Saraswathy Maaligai, Madurai</p>
-    <p class="tm">09:30 AM TO 10:30 AM</p>
+    <p class="vn">V.S. Chellam Century Hall, Madurai</p>
+    <p class="tm">09:00 AM TO 10:30 AM</p>
     <div class="day"><span>Monday</span><i></i><b>01</b><i></i><span>February</span></div>
     <p class="yr">2027</p>
   </div>
@@ -327,10 +327,10 @@ h2{font:700 clamp(22px,5vw,28px)/1.2 Cinzel,serif;letter-spacing:.06em;color:var
     <div class="day"><span>Monday</span><i></i><b>01</b><i></i><span>February</span></div>
     <p class="yr" style="margin-bottom:30px">2027</p>
     <svg class="pin" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 22s7-6.6 7-12.2A7 7 0 0 0 5 9.8C5 15.4 12 22 12 22Z" fill="#7a1b2c"/><circle cx="12" cy="9.8" r="2.8" fill="#e2c27f"/></svg>
-    <p class="venue">V.S. Chellam Saraswathy Maaligai</p>
+    <p class="venue">V.S. Chellam Century Hall</p>
     <p style="margin:2px 0 0">A/C Marriage Hall</p>
     <p class="addr">136 G, Kamarajar Salai, Pankajam Colony, Kamarajar Salai, Madurai, Tamil Nadu 625009.</p>
-    <div class="acts"><a class="btn" href="https://maps.app.goo.gl/PMHeakmwJqJgUqYm9" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m3 11 19-9-9 19-2-8Z"/></svg>Get Directions</a></div>
+    <div class="acts"><a class="btn" href="https://www.google.com/maps/search/?api=1&amp;query=V.S.+Chellam+Century+Hall%2C+136-G+Kamarajar+Salai%2C+Madurai+625009" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m3 11 19-9-9 19-2-8Z"/></svg>Get Directions</a></div>
   </div>
   <div class="cal rv" aria-label="February 2027 calendar with the wedding day marked"><p class="m">February 2027</p><table><thead><tr><th>Mo</th><th>Tu</th><th>We</th><th>Th</th><th>Fr</th><th>Sa</th><th>Su</th></tr></thead><tbody id="calBody"></tbody></table></div>
   <div id="countdown">
@@ -381,7 +381,7 @@ footer{text-align:center;padding-bottom:110px;background:linear-gradient(180deg,
 {
 const SITE_URL='';
 const MUSIC_LIST=['bgm-1-normalized.mp3','bgm-2-normalized.mp3'];const MUSIC_FILE=MUSIC_LIST[0];
-const WEDDING=new Date('2027-02-01T09:30:00+05:30');
+const WEDDING=new Date('2027-02-01T09:00:00+05:30');
 const PHOTOS=[['g-selfie.jpg','Dineshkumar and Atchaya together'],['g-jewellery.jpg','Dineshkumar and Atchaya at the jewellery shop'],['g-silk.jpg','A red and gold silk saree embroidered with the names Dinesh and Atchaya'],['g-painting.jpg','A watercolour portrait of the couple'],['groom.jpg','S. Dineshkumar'],['bride.jpg','M. Atchaya']];
 const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
 const $=s=>document.querySelector(s);
@@ -435,7 +435,7 @@ render();
 
 // calendar: February 2027 starts on a Monday
 {let h='',d=1;const first=(new Date(2027,1,1).getDay()+6)%7;for(let w=0;w<6&&d<=28;w++){h+='<tr>';for(let k=0;k<7;k++){if((w===0&&k<first)||d>28){h+='<td></td>'}else{h+=`<td${d===1?' class="hd"':''}><span>${d}</span></td>`;d++}}h+='</tr>'}$('#calBody').innerHTML=h;}
-const gcal='https://calendar.google.com/calendar/render?action=TEMPLATE&text='+encodeURIComponent('Wedding of S. Dineshkumar & M. Atchaya')+'&dates=20270201T093000/20270201T103000&ctz=Asia/Kolkata&location='+encodeURIComponent('V.S. Chellam Saraswathy Maaligai, 136 G, Kamarajar Salai, Pankajam Colony, Madurai, Tamil Nadu 625009')+'&details='+encodeURIComponent('Invitation: '+SITE_URL);
+const gcal='https://calendar.google.com/calendar/render?action=TEMPLATE&text='+encodeURIComponent('Wedding of S. Dineshkumar & M. Atchaya')+'&dates=20270201T090000/20270201T103000&ctz=Asia/Kolkata&location='+encodeURIComponent('V.S. Chellam Century Hall, 136 G, Kamarajar Salai, Pankajam Colony, Madurai, Tamil Nadu 625009')+'&details='+encodeURIComponent('Invitation: '+SITE_URL);
 $('#calBtn').href=gcal;
 
 // countdown
@@ -570,9 +570,11 @@ const TA={
 'V. Sivakumar':'வி. சிவகுமார்','S. Devaki':'எஸ். தேவகி','P. Madhavan':'பி. மாதவன்','M. Agilandeeswari':'எம். அகிலாண்டேஸ்வரி',
 'We joyfully announce':'எங்கள் செல்வங்களின்','the wedding of our children':'திருமணத்தை மகிழ்வுடன் அறிவிக்கிறோம்',
 'Engagement':'நிச்சயதார்த்தம்','Wedding Ceremony':'திருமண விழா',
-'STARTING FROM 6:00 PM':'மாலை 6:00 மணி முதல்','09:30 AM TO 10:30 AM':'காலை 9:30 முதல் 10:30 மணி வரை',
+'STARTING FROM 6:00 PM':'மாலை 6:00 மணி முதல்','09:00 AM TO 10:30 AM':'காலை 9:00 முதல் 10:30 மணி வரை',
 'V.S. Chellam Saraswathy Maaligai, Madurai':'வி.எஸ். செல்லம் சரஸ்வதி மாளிகை, மதுரை',
 'V.S. Chellam Saraswathy Maaligai':'வி.எஸ். செல்லம் சரஸ்வதி மாளிகை',
+'V.S. Chellam Century Hall, Madurai':'வி.எஸ். செல்லம் செஞ்சுரி ஹால், மதுரை',
+'V.S. Chellam Century Hall':'வி.எஸ். செல்லம் செஞ்சுரி ஹால்',
 'A/C Marriage Hall':'குளிரூட்டப்பட்ட திருமண மண்டபம்',
 '136 G, Kamarajar Salai, Pankajam Colony, Kamarajar Salai, Madurai, Tamil Nadu 625009.':'136 G, காமராஜர் சாலை, பங்கஜம் காலனி, காமராஜர் சாலை, மதுரை, தமிழ்நாடு 625009.',
 'Wedding Invitation':'திருமண அழைப்பிதழ்',
@@ -598,8 +600,8 @@ const nodes=[];
 const w=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT,{acceptNode:n=>/^(SCRIPT|STYLE)$/.test(n.parentNode.nodeName)||!n.nodeValue.trim()?NodeFilter.FILTER_REJECT:NodeFilter.FILTER_ACCEPT});
 let n;while((n=w.nextNode())){const k=n.nodeValue.trim().replace(/\s+/g,' ');if(Object.prototype.hasOwnProperty.call(TA,k))nodes.push([n,n.nodeValue,TA[k]])}
 const WA={
-en:['🙏 *|| Wedding Invitation ||* 🙏','','_With the blessings of the Almighty and our beloved families,_','we joyfully invite you to the wedding of','','🌺 *S. Dineshkumar* ❤️ *M. Atchaya* 🌺','','💍 *Engagement*','📅 Sunday, 31 January 2027','🕕 Evening, from 6:00 PM','','🔔 *Wedding Ceremony*','📅 Monday, 01 February 2027','🕤 Morning, 9:30 AM to 10:30 AM','','📍 *V.S. Chellam Saraswathy Maaligai*','A/C Marriage Hall, 136 G, Kamarajar Salai, Madurai - 625009','','💌 *View your invitation:*','{URL}','','_Your presence and blessings will make our celebration even more special._ 🙏'],
-ta:['🙏 *|| திருமண அழைப்பிதழ் ||* 🙏','','_இறைவனின் அருளாலும், எங்கள் அன்பான குடும்பத்தினரின் ஆசியாலும்,_','எங்கள் திருமணத்திற்கு உங்களை அன்புடன் அழைக்கிறோம்','','🌺 *எஸ். தினேஷ்குமார்* ❤️ *எம். அட்சயா* 🌺','','💍 *நிச்சயதார்த்தம்*','📅 ஞாயிறு, 31 ஜனவரி 2027','🕕 மாலை 6:00 மணி முதல்','','🔔 *திருமண விழா*','📅 திங்கள், 01 பிப்ரவரி 2027','🕤 காலை 9:30 முதல் 10:30 மணி வரை','','📍 *வி.எஸ். செல்லம் சரஸ்வதி மாளிகை*','குளிரூட்டப்பட்ட திருமண மண்டபம், 136 G, காமராஜர் சாலை, மதுரை - 625009','','💌 *அழைப்பிதழைக் காண:*','{URL}','','_தங்கள் வருகையும் ஆசியும் எங்கள் மகிழ்ச்சியை மேலும் சிறப்பாக்கும்._ 🙏']};
+en:['🙏 *|| Wedding Invitation ||* 🙏','','_With the blessings of the Almighty and our beloved families,_','we joyfully invite you to the wedding of','','🌺 *S. Dineshkumar* ❤️ *M. Atchaya* 🌺','','💍 *Engagement*','📅 Sunday, 31 January 2027','🕕 Evening, from 6:00 PM','📍 V.S. Chellam Saraswathy Maaligai','','🔔 *Wedding Ceremony*','📅 Monday, 01 February 2027','🕘 Morning, 9:00 AM to 10:30 AM','','📍 *V.S. Chellam Century Hall*','A/C Marriage Hall, 136 G, Kamarajar Salai, Madurai - 625009','','💌 *View your invitation:*','{URL}','','_Your presence and blessings will make our celebration even more special._ 🙏'],
+ta:['🙏 *|| திருமண அழைப்பிதழ் ||* 🙏','','_இறைவனின் அருளாலும், எங்கள் அன்பான குடும்பத்தினரின் ஆசியாலும்,_','எங்கள் திருமணத்திற்கு உங்களை அன்புடன் அழைக்கிறோம்','','🌺 *எஸ். தினேஷ்குமார்* ❤️ *எம். அட்சயா* 🌺','','💍 *நிச்சயதார்த்தம்*','📅 ஞாயிறு, 31 ஜனவரி 2027','🕕 மாலை 6:00 மணி முதல்','📍 வி.எஸ். செல்லம் சரஸ்வதி மாளிகை','','🔔 *திருமண விழா*','📅 திங்கள், 01 பிப்ரவரி 2027','🕘 காலை 9:00 முதல் 10:30 மணி வரை','','📍 *வி.எஸ். செல்லம் செஞ்சுரி ஹால்*','குளிரூட்டப்பட்ட திருமண மண்டபம், 136 G, காமராஜர் சாலை, மதுரை - 625009','','💌 *அழைப்பிதழைக் காண:*','{URL}','','_தங்கள் வருகையும் ஆசியும் எங்கள் மகிழ்ச்சியை மேலும் சிறப்பாக்கும்._ 🙏']};
 let lang='en';
 const base=()=>{const u=new URL(location.href);u.hash='';u.searchParams.delete('lang');return u.toString()};
 window.shareUrl=()=>{const u=new URL(base());if(lang==='ta')u.searchParams.set('lang','ta');return u.toString()};
